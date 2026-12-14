@@ -1,0 +1,28 @@
+# Lance l'API et sa base PostgreSQL ensemble : docker compose up --build
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: apitacheuser
+      POSTGRES_PASSWORD: motDePasse
+      POSTGRES_DB: apitache
+    volumes:
+      - donnees_postgres:/var/lib/postgresql   # les données survivent à l'arrêt du conteneur
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U apitacheuser -d apitache"]
+      interval: 2s
+      retries: 15
+
+  api:
+    build: .
+    environment:
+      # "db" = le nom du service ci-dessus : Docker le résout comme un nom d'hôte
+      DATABASE_URL: postgresql://apitacheuser:motDePasse@db:5432/apitache
+    ports:
+      - "8000:8000"   # port de ta machine : port du conteneur
+    depends_on:
+      db:
+        condition: service_healthy   # attend que PostgreSQL soit prêt avant de démarrer l'API
+
+volumes:
+  donnees_postgres:

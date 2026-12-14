@@ -1,0 +1,4 @@
+# Dépendances de développement : celles de l'application + les outils de test
+-r requirements.txt
+pytest==9.2.0
+httpx==0.29.0

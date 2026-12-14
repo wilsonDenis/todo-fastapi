@@ -1,0 +1,6 @@
+# Dépendances directes de l'application (pip installe automatiquement les leurs)
+fastapi==0.165.0
+uvicorn==0.54.0
+SQLAlchemy==2.0.41
+alembic==1.20.1
+psycopg2==2.9.13
